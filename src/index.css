@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'IranNastaliq';
+  src: url('/fonts/IranNastaliq.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LMUTehranRooznameh';
+  src: url('/fonts/LMU_Tehran.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 112%;
+  ascent-override: 60%;
+  descent-override: 40%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'LMUTehran';
+  src: url('/fonts/LMU_Tehran.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LMUTehranTight';
+  src: url('/fonts/LMU_Tehran.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 62%;
+  descent-override: 42%;
+  line-gap-override: 0%;
+}
+
+@layer base {
+  :root {
+    --font-vazir: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-calligraphy: 'IranNastaliq', 'Gulzar', 'Amiri', serif;
+    --font-rooznameh: 'LMUTehranRooznameh', 'LMUTehran', 'Vazirmatn', sans-serif;
+    --font-tehran: 'LMUTehran', 'Vazirmatn', sans-serif;
+    --zilou-gap: clamp(3.5px, 0.75vh, 6px);
+    --zilou-line: clamp(4px, 0.75vh, 6px);
+  }
+
+  body {
+    font-family: var(--font-vazir);
+    background-color: #dfdbce;
+    color: #171c33;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-rooznameh {
+  font-family: 'LMUTehranRooznameh', 'LMUTehran', 'Vazirmatn', -apple-system, sans-serif;
+}
+
+.font-tehran {
+  font-family: 'LMUTehran', 'Vazirmatn', -apple-system, sans-serif;
+}
+
+.font-tehran-box {
+  font-family: 'LMUTehranTight', 'LMUTehran', 'Vazirmatn', -apple-system, sans-serif;
+}
+
+
+/* Authentic Meybod Zilou Woven Textile Base (تار و پود پنبه‌ای دستباف میبد با خطوط موازی پود و برجستگی‌های طبیعی) */
+.zilou-canvas {
+  background-color: #ffffff;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      #ffffff 0px,
+      #ffffff 3px,
+      rgba(240, 242, 250, 0.6) 4px,
+      rgba(31, 34, 117, 0.03) 5px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 7px,
+      rgba(31, 34, 117, 0.012) 7.5px,
+      transparent 8px
+    );
+}
+
+/* Tactile Meybod Cotton Warp & Weft Micro-Texture Overlay (بافت لطیف و دقیق زیلو با گره‌های منظم) */
+.zilou-weave-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+  background-image: url("data:image/svg+xml,%3Csvg width='16' height='10' viewBox='0 0 16 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cline x1='0' y1='0.5' x2='16' y2='0.5' stroke='%23ffffff' stroke-width='0.8' opacity='0.75'/%3E%3Cline x1='0' y1='4.5' x2='16' y2='4.5' stroke='%231f2275' stroke-width='0.6' stroke-opacity='0.05'/%3E%3Crect x='1' y='0.75' width='3.2' height='3.5' rx='0.6' fill='%231f2275' fill-opacity='0.035'/%3E%3Crect x='1.5' y='1.2' width='2.2' height='2.6' rx='0.4' fill='%23ffffff' fill-opacity='0.55'/%3E%3Crect x='9' y='0.75' width='3.2' height='3.5' rx='0.6' fill='%231f2275' fill-opacity='0.035'/%3E%3Crect x='9.5' y='1.2' width='2.2' height='2.6' rx='0.4' fill='%23ffffff' fill-opacity='0.55'/%3E%3Cline x1='0' y1='5.5' x2='16' y2='5.5' stroke='%23ffffff' stroke-width='0.8' opacity='0.75'/%3E%3Cline x1='0' y1='9.5' x2='16' y2='9.5' stroke='%231f2275' stroke-width='0.6' stroke-opacity='0.05'/%3E%3Crect x='5' y='5.75' width='3.2' height='3.5' rx='0.6' fill='%231f2275' fill-opacity='0.035'/%3E%3Crect x='5.5' y='6.2' width='2.2' height='2.6' rx='0.4' fill='%23ffffff' fill-opacity='0.55'/%3E%3Crect x='13' y='5.75' width='3.2' height='3.5' rx='0.6' fill='%231f2275' fill-opacity='0.035'/%3E%3Crect x='13.5' y='6.2' width='2.2' height='2.6' rx='0.4' fill='%23ffffff' fill-opacity='0.55'/%3E%3Cline x1='0.5' y1='2.5' x2='3.5' y2='0.5' stroke='%231f2275' stroke-width='0.4' stroke-opacity='0.025'/%3E%3Cline x1='8.5' y1='2.5' x2='11.5' y2='0.5' stroke='%231f2275' stroke-width='0.4' stroke-opacity='0.025'/%3E%3Cline x1='4.5' y1='7.5' x2='7.5' y2='5.5' stroke='%231f2275' stroke-width='0.4' stroke-opacity='0.025'/%3E%3Cline x1='12.5' y1='7.5' x2='15.5' y2='5.5' stroke='%231f2275' stroke-width='0.4' stroke-opacity='0.025'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.95;
+}
+
+/* Authentic Meybod Night Mode (شب کویر میبد - آسمان زلال، آرام، شفاف و بدون شلوغی) */
+.dark-theme.zilou-canvas {
+  background-color: #0b0e24 !important;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(35, 45, 105, 0.25) 0%, transparent 75%) !important;
+}
+
+.dark-theme .zilou-weave-overlay {
+  mix-blend-mode: screen;
+  opacity: 0.035 !important;
+}
+
+.dark-theme header,
+.dark-theme nav {
+  background-color: #0b0e24 !important;
+}
+
+/* Clean App Canvas with subtle pasZamine watermark matching Flutter */
+.tapestry-bg {
+  position: relative;
+  background-color: #f7f6f0;
+}
+
+/* Authentic BeytShape Stepped Cartouche (دندانه‌ها کاملاً مربعی و متناسب با ارتفاع ۴۲ پیکسلی، بدون کشیدگی: هر پله ۸.۴px × ۸.۴px) */
+.beyt-shape-horizontal {
+  clip-path: polygon(
+    16.8px 0%, calc(100% - 16.8px) 0%,
+    calc(100% - 16.8px) 20%, calc(100% - 8.4px) 20%,
+    calc(100% - 8.4px) 40%, 100% 40%,
+    100% 60%,
+    calc(100% - 8.4px) 60%, calc(100% - 8.4px) 80%,
+    calc(100% - 16.8px) 80%, calc(100% - 16.8px) 100%,
+    16.8px 100%,
+    16.8px 80%, 8.4px 80%,
+    8.4px 60%, 0% 60%,
+    0% 40%,
+    8.4px 40%, 8.4px 20%,
+    16.8px 20%, 16.8px 0%
+  );
+}
+
+/* Scaled-down BeytShape Horizontal Cartouche (دندانه‌های کاملاً مربعی متناسب با ارتفاع ۲۱-۲۲ پیکسلی: پله‌های ۴.۴px) */
+.beyt-shape-horizontal-sm {
+  clip-path: polygon(
+    8.8px 0%, calc(100% - 8.8px) 0%,
+    calc(100% - 8.8px) 20%, calc(100% - 4.4px) 20%,
+    calc(100% - 4.4px) 40%, 100% 40%,
+    100% 60%,
+    calc(100% - 4.4px) 60%, calc(100% - 4.4px) 80%,
+    calc(100% - 8.8px) 80%, calc(100% - 8.8px) 100%,
+    8.8px 100%,
+    8.8px 80%, 4.4px 80%,
+    4.4px 60%, 0% 60%,
+    0% 40%,
+    4.4px 40%, 4.4px 20%,
+    8.8px 20%, 8.8px 0%
+  );
+}
+
+/* Small Stepped BeytShape Icon Notch (5 perfectly symmetrical 20% steps, 4-fold equal ends) */
+.beyt-shape-small {
+  clip-path: polygon(
+    40% 0%, 60% 0%,
+    60% 20%, 80% 20%,
+    80% 40%, 100% 40%,
+    100% 60%,
+    80% 60%, 80% 80%,
+    60% 80%, 60% 100%,
+    40% 100%,
+    40% 80%, 20% 80%,
+    20% 60%, 0% 60%,
+    0% 40%,
+    20% 40%, 20% 20%,
+    40% 20%, 40% 0%
+  );
+}
+
+/* Clean Phone Frame */
+.clean-phone-frame {
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Woven border pattern stripe */
+.persian-woven-border {
+  background-image: repeating-linear-gradient(
+    45deg,
+    #222a76 0,
+    #222a76 4px,
+    #d8d2bf 4px,
+    #d8d2bf 6px,
+    #4a549c 6px,
+    #4a549c 10px
+  );
+}
+
+/* Stepped Carpet Cartouche Banner (for Active Tab in Bottom Nav and Sub-tabs) */
+.carpet-banner-stepped {
+  clip-path: polygon(
+    0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+    calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px)
+  );
+}
+
+/* کتیبه پله‌ای توضیحات وضعیت محاسبه: ارتفاع کل ۷ مربع ۸.۴px (۵۸.۸px، هم‌اندازه مربع‌های کتیبه کارها) بدون دندانه آخری دو سر */
+.katibeh-status-stepped {
+  --ks: 8.4px;
+  clip-path: polygon(
+    var(--ks) calc(var(--ks) * 2),
+    calc(100% - var(--ks) * 2) calc(var(--ks) * 2),
+    calc(100% - var(--ks) * 2) var(--ks),
+    calc(100% - var(--ks)) var(--ks),
+    calc(100% - var(--ks)) 0px,
+    100% 0px,
+    100% calc(100% - var(--ks)),
+    calc(100% - var(--ks)) calc(100% - var(--ks)),
+    calc(100% - var(--ks)) 100%,
+    var(--ks) 100%,
+    var(--ks) calc(100% - var(--ks)),
+    0px calc(100% - var(--ks)),
+    0px calc(var(--ks) * 3),
+    var(--ks) calc(var(--ks) * 3)
+  );
+}
+
+/* Extended Serrated Carpet Cartouche (like Bottom Nav active tab in references) */
+.carpet-cartouche-serrated {
+  clip-path: polygon(
+    0 10px, 3px 10px, 3px 6px, 6px 6px, 6px 3px, 10px 3px, 10px 0,
+    calc(100% - 10px) 0, calc(100% - 10px) 3px, calc(100% - 6px) 3px, calc(100% - 6px) 6px, calc(100% - 3px) 6px, calc(100% - 3px) 10px, 100% 10px,
+    100% calc(100% - 10px), calc(100% - 3px) calc(100% - 10px), calc(100% - 3px) calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) calc(100% - 3px), calc(100% - 10px) calc(100% - 3px), calc(100% - 10px) 100%,
+    10px 100%, 10px calc(100% - 3px), 6px calc(100% - 3px), 6px calc(100% - 6px), 3px calc(100% - 6px), 3px calc(100% - 10px), 0 calc(100% - 10px)
+  );
+}
+
+/* Green Carpet Stepped Card */
+.carpet-green-card {
+  clip-path: polygon(
+    0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0,
+    calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px,
+    100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%,
+    6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px)
+  );
+}
+
+/* Carpet Notch Cross / Icon box */
+.carpet-notch-cross {
+  clip-path: polygon(
+    0 30%, 30% 30%, 30% 0, 70% 0, 70% 30%, 100% 30%,
+    100% 70%, 70% 70%, 70% 100%, 30% 100%, 30% 70%, 0 70%
+  );
+}
+
+/* Calligraphic Headings */
+.font-calligraphy {
+  font-family: 'Gulzar', 'Amiri', serif;
+}
+
+/* مخفی‌سازی یکپارچه اسکرول‌بار در کل برنامه برای جلوگیری از نمایش نوار سفید در سمت چپ حالت RTL */
+html,
+body,
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

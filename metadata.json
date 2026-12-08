@@ -1,0 +1,6 @@
+{
+  "name": "حرکت - نرم‌افزار برنامه‌ریزی و مدیریت وظایف",
+  "description": "سامانه مدیریت وظایف زمان‌دار و بدون زمان، برنامه‌ریزی روزانه و زمان‌بندی سبک زندگی با طراحی اصیل نقوش سنتی",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
