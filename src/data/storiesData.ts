@@ -83,8 +83,10 @@ export const DASTEBANDI_NIAZ_LABELS: Record<DastebandiNiazType, string> = {
   sayer: 'سایر نیازمندی‌ها',
 };
 
+export const STORIES_CATALOG_VERSION = '2026-12-08-v2';
+
 // فهرست روایت‌های نمونه با عنوان و زیرعنوان برگرفته از هر تصویر
-// شمارش دسته‌ها: امام (۴)، شبکه مساجد (۷)، اساتید (۸)، خانواده (۶)، برادران (۵)، دنبال‌کنندگان (۷)، حرکت (۴)
+// شمارش دسته‌ها: امام (۴)، شبکه مساجد (۷)، اساتید (۸)، خانواده (۶)، برادران (۵)، دنبال‌کنندگان (۷)، حرکت (۵)
 export const INITIAL_REVAYATHA: Revayat[] = [
   // ==========================================================================
   // ۱. روایت شبکه مساجد (۷ روایت)
@@ -1530,6 +1532,47 @@ export const INITIAL_REVAYATHA: Revayat[] = [
       },
     ],
     barchasbHa: ['طراحی_حرکت', 'آرامش_ذهن', 'قواعد_سکو'],
+  },
+  {
+    shenaseRevayat: 'rev-harekat-social-theories',
+    category: 'harekat',
+    templateRatio: '16-9',
+    onvanRevayat: 'روایت نظریه های اجتماعی',
+    zirOnvanRevayat: 'مقایسه طرح جامعه بازار، طرح جامعه استیلا و طرح جامعه انبیاء در هندسه حرکت فردی و اجتماعی',
+    coverImage: IMG_DATA_LIGHTSTREAMS,
+    shenaseRavi: 'ravi-harekat-team',
+    raviName: 'تیم طراحی و معماران حرکت',
+    raviType: 'jamVaTashkilat',
+    recommendedById: 'src-harekat',
+    recommendedByName: 'مدلسازی حرکت',
+    zamanShenidanRevayat: 12,
+    tarikhEijad: '۱۴۰۵/۰۹/۲۰',
+    saatEijad: '۱۰:۰۰',
+    entesharOmomi: true,
+    arseh: Arseh.Basirati,
+    arsehHa: [Arseh.Basirati, Arseh.KariTashkilati],
+    jenseRevayat: 'haghighat',
+    mediaBlocks: [
+      {
+        id: 'hsocial-matn-1',
+        kind: 'matn',
+        shomareTartibChinesh: 1,
+        onvanMatn: 'سه طرح کلان برای نظم بخشیدن به حرکت جامعه',
+        matn: 'در مدلسازی حرکت، پیش از طراحی برنامه‌های روزانه ناگزیریم مشخص کنیم حرکت خود را بر پایه کدام طرح اجتماعی بنا می‌گذاریم: طرح جامعه بازار با محوریت منفعت و مبادله فردی، طرح جامعه استیلا با محوریت سلطه و تمرکز قدرت، یا طرح جامعه انبیاء با محوریت توحید، قسط و رشد همه‌جانبه انسان.',
+        teedadKalamatMatn: 47,
+        zamanMotaleeyeMatn: 4,
+      },
+      {
+        id: 'hsocial-matn-2',
+        kind: 'matn',
+        shomareTartibChinesh: 2,
+        onvanMatn: 'پیامدهای انتخاب طرح در برنامه روزانه و اهداف',
+        matn: 'انتخاب هر یک از این طرح‌ها، معیار موفقیت، جنس کارهای اولویت‌دار و نسبت ما با خانواده، مسجد و جامعه را دگرگون می‌کند. در طرح جامعه انبیاء، هدف‌های فردی و تشکیلاتی در امتداد گره‌گشایی از خلق و تقرب به حق تنظیم می‌شوند.',
+        teedadKalamatMatn: 41,
+        zamanMotaleeyeMatn: 3,
+      },
+    ],
+    barchasbHa: ['مدلسازی_حرکت', 'نظریه_اجتماعی', 'جامعه_انبیاء', 'بصیرت'],
   },
 ];
 

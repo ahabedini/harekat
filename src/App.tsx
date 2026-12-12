@@ -29,6 +29,7 @@ import { StoryCard916 } from './components/StoryCard916';
 import { StoryCardVertical } from './components/StoryCardVertical';
 import { TimedTimeline } from './components/TimedTimeline';
 import { BottomNav, MainTabType } from './components/BottomNav';
+import { MyHarekatView } from './components/MyHarekatView';
 import { MotorBarnamehRizi } from './services/motorBarnamehRizi';
 import {
   exportSqliteDatabaseBlob,
@@ -183,6 +184,8 @@ const UI_PRELOAD_URLS = [
   '/assets/ui/v2/icons/arseh_jesmani.png',
   '/assets/aistudio/IMG_20261116_233834_881_868444ef.png',
   '/assets/aistudio/____79ed55ae.png',
+  '/assets/aistudio/_____________39652f20.png',
+  '/assets/aistudio/core_e1aaa356.png',
 ];
 
 const STORY_MASK_PRELOAD_URLS = [
@@ -2323,22 +2326,24 @@ export default function App() {
             >
             {/* TAB 1: نظام اهداف */}
             {mainTab === 'goals' && (
-              <div className="py-2 px-2.5 sm:px-3 space-y-2 w-full max-w-full box-border">
+              <div className="pt-0 pb-2 px-2.5 sm:px-3 space-y-2 w-full max-w-full box-border">
 
                 {goalsHorizon === 'all' ? (
                   filteredGoals.length === 0 ? null : (
-                    <div className="space-y-4 pt-0.5 w-full max-w-full box-border">
+                    <div className="space-y-4 pt-0 w-full max-w-full box-border">
                       {GOAL_SECTION_META.map((sec) => {
                         const secGoals = domainFilteredGoals.filter((g) => g.ofogh === sec.id);
                         if (secGoals.length === 0) return null;
                         return (
                           <section key={sec.id} className="space-y-0.5">
-                            {/* Horizon Section PNG Heading (بلند مدت / میان مدت / کوتاه مدت) */}
-                            <div
-                              className={`flex items-end gap-2 -translate-y-[8px] overflow-visible -ml-2.5 sm:-ml-3 ${
-                                sec.id === 'short' ? '-mr-[16px] sm:-mr-[18.5px]' : '-mr-1.5 sm:-mr-2'
-                              }`}
-                            >
+                            {/* Horizon Section PNG Heading: [4x4 square aligned with top-right katibeh] [gap-2] [PNG] [gap-2] [1/4 front bar] */}
+                            <div className="flex items-end gap-2 -translate-y-[8px] overflow-visible mr-[15px] sm:mr-[17px]">
+                              <div
+                                className="w-[4px] h-[4px] mb-[7.5px] sm:mb-[8px] shrink-0 opacity-40"
+                                style={{
+                                  backgroundColor: isDarkMode ? '#8da2ff' : '#1f2275',
+                                }}
+                              />
                               <img
                                 src={sec.pngSrc}
                                 alt={sec.label}
@@ -2349,7 +2354,7 @@ export default function App() {
                                 }}
                               />
                               <div
-                                className="flex-1 h-[4px] mb-[7.5px] sm:mb-[8px] opacity-65"
+                                className="w-[66px] sm:w-[74px] h-[4px] mb-[7.5px] sm:mb-[8px] shrink-0 opacity-40"
                                 style={{
                                   backgroundColor: isDarkMode ? '#8da2ff' : '#1f2275',
                                 }}
@@ -2395,7 +2400,7 @@ export default function App() {
                     </div>
                   )
                 ) : (
-                  <div className="space-y-[9px] pt-1 w-full max-w-full box-border overflow-x-hidden">
+                  <div className="space-y-[9px] pt-0 w-full max-w-full box-border overflow-x-hidden">
                     {filteredGoals.length === 0
                       ? null
                       : filteredGoals.map((h) => {
@@ -2783,8 +2788,22 @@ export default function App() {
               </div>
             )}
 
-            {/* TAB 5: حرکت من — Middle area stays empty showing only background */}
-            {mainTab === 'myHarekat' && null}
+            {/* TAB 5: حرکت من — مدلسازی حرکت */}
+            {mainTab === 'myHarekat' && (
+              <MyHarekatView
+                isDarkMode={isDarkMode}
+                onOpenRecommendedStory={() => {
+                  const targetStory =
+                    revayatha.find((s) => s.shenaseRevayat === 'rev-harekat-social-theories') ||
+                    revayatha.find((s) => s.category === 'harekat');
+                  if (targetStory) {
+                    handleOpenStory(targetStory);
+                  } else {
+                    showToast('روایت نظریه های اجتماعی در دسترس نیست.');
+                  }
+                }}
+              />
+            )}
           </div>
 
           {/* منوی قفل بخش روایت‌ها: فقط در بازه زمانی برنامه‌ریزی‌شده «در طلب و جستجوی روایت» باز است و پس‌زمینه روایت‌ها تار و قابل مشاهده می‌ماند */}

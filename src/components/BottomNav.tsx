@@ -39,9 +39,6 @@ const BOTTOM_NAV_TABS: readonly {
   pngSrc: string;
   icon: React.ReactNode;
   activeWidth: number;
-  gapClass: string;
-  pngOffsetClass: string;
-  iconOffsetClass?: string;
 }[] = [
   {
     id: 'goals',
@@ -49,8 +46,6 @@ const BOTTOM_NAV_TABS: readonly {
     pngSrc: '/assets/ui/v2/nav_goals.png',
     icon: <NavGoalsIcon className="w-[18.5px] h-[18.5px] sm:w-[20px] sm:h-[20px]" />,
     activeWidth: 164,
-    gapClass: 'gap-0.5',
-    pngOffsetClass: '-mr-[2.5px]',
   },
   {
     id: 'tasks',
@@ -58,8 +53,6 @@ const BOTTOM_NAV_TABS: readonly {
     pngSrc: '/assets/ui/v2/nav_tasks.png',
     icon: <NavTasksIcon className="w-[18.5px] h-[18.5px] sm:w-[20px] sm:h-[20px]" />,
     activeWidth: 156,
-    gapClass: 'gap-[3px]',
-    pngOffsetClass: '',
   },
   {
     id: 'planning',
@@ -67,8 +60,6 @@ const BOTTOM_NAV_TABS: readonly {
     pngSrc: '/assets/ui/v2/nav_planning.png',
     icon: <NavPlanningIcon className="w-[18.5px] h-[18.5px] sm:w-[20px] sm:h-[20px]" />,
     activeWidth: 146,
-    gapClass: 'gap-[3px]',
-    pngOffsetClass: '',
   },
   {
     id: 'stories',
@@ -76,9 +67,6 @@ const BOTTOM_NAV_TABS: readonly {
     pngSrc: '/assets/ui/v2/nav_stories.png',
     icon: <NavStoriesIcon className="w-[18.5px] h-[18.5px] sm:w-[20px] sm:h-[20px]" />,
     activeWidth: 138,
-    gapClass: 'gap-0.5',
-    pngOffsetClass: '-mr-[2.5px]',
-    iconOffsetClass: 'translate-x-[2.5px]',
   },
   {
     id: 'myHarekat',
@@ -86,8 +74,6 @@ const BOTTOM_NAV_TABS: readonly {
     pngSrc: '/assets/ui/v2/nav_my_harekat.png',
     icon: <NavMyHarekatIcon className="w-[18.5px] h-[18.5px] sm:w-[20px] sm:h-[20px]" />,
     activeWidth: 142,
-    gapClass: 'gap-0',
-    pngOffsetClass: '-mr-[6px]',
   },
 ];
 
@@ -177,10 +163,10 @@ const BottomNavComponent: React.FC<BottomNavProps> = ({ currentTab, onTabChange,
                 </PersianKatibehNotch>
               )}
 
-              {/* آیکون و خطاطی PNG تب فعال */}
+              {/* خطاطی PNG تب فعال به‌صورت کاملاً هم‌مرکز در میانه کتیبه کشیده (بدون آیکون) */}
               {isActive && (
                 <div
-                  className={`relative z-10 flex items-center justify-center ${tab.gapClass} px-2 h-full overflow-visible -translate-y-[2.5px]`}
+                  className="relative z-10 flex items-center justify-center px-2 h-full overflow-visible -translate-y-[2.5px]"
                   style={{
                     transformOrigin: 'center center',
                     transform: isActive ? 'scaleX(1)' : 'scaleX(0.7)',
@@ -189,18 +175,11 @@ const BottomNavComponent: React.FC<BottomNavProps> = ({ currentTab, onTabChange,
                       'transform 300ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease-out',
                   }}
                 >
-                  <span
-                    className={`shrink-0 text-white flex items-center justify-center leading-none ${
-                      tab.iconOffsetClass || ''
-                    }`}
-                  >
-                    {tab.icon}
-                  </span>
                   <img
                     src={tab.pngSrc}
                     alt={tab.label}
                     draggable={false}
-                    className={`h-[39px] sm:h-[42px] w-auto shrink-0 object-contain select-none pointer-events-none -translate-y-[4px] ${tab.pngOffsetClass}`}
+                    className="h-[39px] sm:h-[42px] w-auto shrink-0 object-contain select-none pointer-events-none -translate-y-[3.5px]"
                     style={{ filter: WHITE_INK_FILTER }}
                   />
                 </div>

@@ -23,7 +23,11 @@ import {
   INITIAL_VAZAYEF,
   ensureSystemTasksInVazayef,
 } from '../data/initialData';
-import { INITIAL_REVAYATHA, JENSE_REVAYAT_LABELS } from '../data/storiesData';
+import {
+  INITIAL_REVAYATHA,
+  JENSE_REVAYAT_LABELS,
+  STORIES_CATALOG_VERSION,
+} from '../data/storiesData';
 
 // ساختار کامل تصویر لحظه‌ای (Snapshot) دیتابیس برای همگام‌سازی و پشتیبان‌گیری
 export interface HarekatDbSnapshot {
@@ -491,9 +495,28 @@ function seedStaticReferenceTables(db: Database): void {
   });
   stmtJense.free();
 
+  const verRes = db.exec(`SELECT value FROM app_meta WHERE key = 'stories_catalog_version' LIMIT 1`);
+  const storedCatalogVersion = String(verRes[0]?.values?.[0]?.[0] ?? '');
   const countRev = db.exec(`SELECT COUNT(*) FROM Revayatha`);
-  if (Number(countRev[0]?.values?.[0]?.[0] ?? 0) === 0) {
+  const isEmptyRev = Number(countRev[0]?.values?.[0]?.[0] ?? 0) === 0;
+
+  if (isEmptyRev || storedCatalogVersion !== STORIES_CATALOG_VERSION) {
+    const validIds = INITIAL_REVAYATHA.map((r) => r.shenaseRevayat);
+    if (!isEmptyRev && validIds.length > 0) {
+      const placeholders = validIds.map(() => '?').join(', ');
+      db.run(
+        `DELETE FROM Revayatha
+         WHERE ShenaseRevayat NOT IN (${placeholders})
+           AND ShenaseRevayat NOT LIKE 'rev-user-%'
+           AND ShenaseRevayat NOT IN (SELECT ShenaseRevayat FROM RevayathayeMan)
+           AND ShenaseRevayat NOT IN (SELECT ShenaseRevayat FROM RevayathayeNeshanShode)`,
+        validIds
+      );
+    }
     upsertRevayathaRows(db, INITIAL_REVAYATHA);
+    db.run(`INSERT OR REPLACE INTO app_meta (key, value) VALUES ('stories_catalog_version', ?)`, [
+      STORIES_CATALOG_VERSION,
+    ]);
   }
 }
 

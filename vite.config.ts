@@ -72,6 +72,9 @@ export default defineConfig(() => {
         },
         // تنظیمات کش آفلاین Workbox برای اجرای ۱۰۰٪ بدون اینترنت و لود فوری تصاویر/فونت‌ها
         workbox: {
+          cleanupOutdatedCaches: true,
+          skipWaiting: true,
+          clientsClaim: true,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,webp,woff2,ttf,wasm}'],
           // سقف حجم هر فایل قابل کش (۵ مگابایت برای پشتیبانی از فونت ایران‌نستعلیق و فایل wasm)
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
@@ -81,7 +84,7 @@ export default defineConfig(() => {
               urlPattern: /\.(?:png|jpg|jpeg|webp|ttf|woff2)$/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'harekat-static-media-v11',
+                cacheName: 'harekat-static-media-v12',
                 expiration: {
                   maxEntries: 120,
                   maxAgeSeconds: 60 * 60 * 24 * 365,
@@ -161,6 +164,9 @@ export default defineConfig(() => {
     },
     // تنظیمات سرور توسعه (حفظ سازگاری کامل با محیط بدون HMR)
     server: {
+      host: '0.0.0.0',
+      port: 3000,
+      allowedHosts: true as const,
       // HMR در محیط AI Studio از طریق متغیر DISABLE_HMR کنترل می‌شود.
       hmr: process.env.DISABLE_HMR !== 'true',
       watch: process.env.DISABLE_HMR === 'true' ? null : {},

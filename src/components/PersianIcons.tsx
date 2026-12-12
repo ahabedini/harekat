@@ -208,8 +208,21 @@ export const NavGoalsIcon = ({ className = 'w-[18.5px] h-[18.5px]' }: { classNam
   );
 };
 
-// ۲. نظام وظائف: فهرست تیک‌دار همراه با نشان فرد
-export const NavTasksIcon = ({ className = 'w-[18.5px] h-[18.5px]' }: { className?: string }) => {
+// ۲. نظام وظائف: تخته‌شاسی فهرست
+export const NavTasksIcon = ({ className = 'w-[18.5px] h-[18.5px]' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={`shrink-0 ${className}`} aria-hidden="true">
+    <g transform="translate(12 12) scale(1.08) translate(-12 -12)">
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M9.7 5.5C10.05 4.1 11.0 3.3 12 3.3C13.0 3.3 13.95 4.1 14.3 5.5H17.3C18.45 5.5 19.4 6.45 19.4 7.6V18.4C19.4 19.55 18.45 20.5 17.3 20.5H6.7C5.55 20.5 4.6 19.55 4.6 18.4V7.6C4.6 6.45 5.55 5.5 6.7 5.5H9.7ZM12 4.7A1.0 1.0 0 1 0 12 6.7A1.0 1.0 0 1 0 12 4.7ZM8.3 10.3C7.75 10.3 7.3 10.75 7.3 11.3C7.3 11.85 7.75 12.3 8.3 12.3H12.5C13.05 12.3 13.5 11.85 13.5 11.3C13.5 10.75 13.05 10.3 12.5 10.3H8.3ZM8.3 14.3C7.75 14.3 7.3 14.75 7.3 15.3C7.3 15.85 7.75 16.3 8.3 16.3H12.5C13.05 16.3 13.5 15.85 13.5 15.3C13.5 14.75 13.05 14.3 12.5 14.3H8.3ZM15.7 10.3A1.0 1.0 0 1 0 15.7 12.3A1.0 1.0 0 1 0 15.7 10.3ZM15.7 14.3A1.0 1.0 0 1 0 15.7 16.3A1.0 1.0 0 1 0 15.7 14.3Z"
+      />
+    </g>
+  </svg>
+);
+
+// ۳. برنامه‌ریزی: فهرست تیک‌دار همراه با نشان فرد
+export const NavPlanningIcon = ({ className = 'w-[18.5px] h-[18.5px]' }: { className?: string }) => {
   const maskId = React.useId();
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className={`shrink-0 ${className}`} aria-hidden="true">
@@ -240,19 +253,6 @@ export const NavTasksIcon = ({ className = 'w-[18.5px] h-[18.5px]' }: { classNam
     </svg>
   );
 };
-
-// ۳. برنامه‌ریزی: تخته‌شاسی فهرست
-export const NavPlanningIcon = ({ className = 'w-[18.5px] h-[18.5px]' }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" className={`shrink-0 ${className}`} aria-hidden="true">
-    <g transform="translate(12 12) scale(1.08) translate(-12 -12)">
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        d="M9.7 5.5C10.05 4.1 11.0 3.3 12 3.3C13.0 3.3 13.95 4.1 14.3 5.5H17.3C18.45 5.5 19.4 6.45 19.4 7.6V18.4C19.4 19.55 18.45 20.5 17.3 20.5H6.7C5.55 20.5 4.6 19.55 4.6 18.4V7.6C4.6 6.45 5.55 5.5 6.7 5.5H9.7ZM12 4.7A1.0 1.0 0 1 0 12 6.7A1.0 1.0 0 1 0 12 4.7ZM8.3 10.3C7.75 10.3 7.3 10.75 7.3 11.3C7.3 11.85 7.75 12.3 8.3 12.3H12.5C13.05 12.3 13.5 11.85 13.5 11.3C13.5 10.75 13.05 10.3 12.5 10.3H8.3ZM8.3 14.3C7.75 14.3 7.3 14.75 7.3 15.3C7.3 15.85 7.75 16.3 8.3 16.3H12.5C13.05 16.3 13.5 15.85 13.5 15.3C13.5 14.75 13.05 14.3 12.5 14.3H8.3ZM15.7 10.3A1.0 1.0 0 1 0 15.7 12.3A1.0 1.0 0 1 0 15.7 10.3ZM15.7 14.3A1.0 1.0 0 1 0 15.7 16.3A1.0 1.0 0 1 0 15.7 14.3Z"
-      />
-    </g>
-  </svg>
-);
 
 // ۴. روایت‌ها: کره زمین هموار و تمیز
 export const NavStoriesIcon = ({ className = 'w-[18.5px] h-[18.5px]' }: { className?: string }) => (
